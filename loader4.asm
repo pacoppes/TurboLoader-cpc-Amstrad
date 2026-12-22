@@ -9,7 +9,7 @@ LONG_CADENA	EQU Fin_mensaje-mensaje
 MITAD_CADENA	EQU LONG_CADENA/2
 POS_TEXTO	EQU 20-MITAD_CADENA
 
-org &0170
+org &ae00
 jp Inicio
 
 mensaje:
