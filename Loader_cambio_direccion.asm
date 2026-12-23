@@ -2,7 +2,7 @@ org #0600
 
 destino equ &40
 
-LD HL,loader ; Movemos pantalla a su sitio.
+LD HL,loader ; Movemos loader a destino.
 LD DE,destino ; Destino
 LD BC,fin_loader-loader ; Longitud
 LDIR
