@@ -11,6 +11,8 @@ LONG_CODE_ZX0 EQU 20315		; Longitud codigo comprimido
 DIR_INICIAL_ZX0 EQU DIR_FINAL_CODE+DELTA-LONG_CODE_ZX0+2	; Aquí ponemos dir_inicial codigo comprimido, delta 2
 DIR_FINAL_ZX0 EQU DIR_INICIAL_ZX0+LONG_CODE_ZX0-1 
 
+DIR_INICIAL_LOADER EQU DIR_FINAL_ZX0+1
+DIR_FINAL_LOADER EQU final-1
 ; Comprobar que DIR_FINAL_ZX0-DIR_FINAL_CODE sea superior al delta, en nuestro caso 2.
 
 LONG_PANTALLA_ZX0 EQU 4380 ; Aquí ponemos la longitud de la pantalla comprimida
@@ -21,7 +23,7 @@ LONG_PANTALLA_ZX0 EQU 4380 ; Aquí ponemos la longitud de la pantalla comprimida
 LONG_CADENA	EQU Fin_mensaje-mensaje
 MITAD_CADENA	EQU LONG_CADENA/2
 POS_TEXTO	EQU 10-MITAD_CADENA
-org &a670
+org DIR_INICIAL_LOADER	; Ponemos el loader 1 posicion mas del code comprimido
 jp Inicio
 
 mensaje:
@@ -366,8 +368,7 @@ dzx0s_elias_backtrack:
         rl      b
         jr      dzx0s_elias_loop
 ; -----------------------------------------------------------------------------
-	
-
+.final
 
 ; Tabla de equivalencia Firmware (BASIC) vs. Hardware (Gate Array)
 
