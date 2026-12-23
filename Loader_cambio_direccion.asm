@@ -6,7 +6,7 @@ LD HL,loader ; Movemos pantalla a su sitio.
 LD DE,destino ; Destino
 LD BC,fin_loader-loader ; Longitud
 LDIR
-jp Destino
+jp destino
 
 loader:
 ; Aquí va el loader con db
